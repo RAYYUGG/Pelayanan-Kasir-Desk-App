@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="TokoModel1.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+  <!--Errors Found During Generation:
+warning 6002: The table/view 'Toko.dbo.Pembelian' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+  <EntityType Name="Pembelian">
+    <Key>
+      <PropertyRef Name="ID" />
+      <PropertyRef Name="CustomerID" />
+      <PropertyRef Name="ItemID" />
+      <PropertyRef Name="Quantity" />
+      <PropertyRef Name="TanggalPembelian" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="CustomerID" Type="int" Nullable="false" />
+    <Property Name="ItemID" Type="int" Nullable="false" />
+    <Property Name="Quantity" Type="int" Nullable="false" />
+    <Property Name="TanggalPembelian" Type="date" Nullable="false" />
+  </EntityType>
+  <EntityContainer Name="TokoModel1StoreContainer">
+    <EntitySet Name="Pembelian" EntityType="Self.Pembelian" store:Type="Tables" store:Schema="dbo">
+      <DefiningQuery>SELECT 
+    [Pembelian].[ID] AS [ID], 
+    [Pembelian].[CustomerID] AS [CustomerID], 
+    [Pembelian].[ItemID] AS [ItemID], 
+    [Pembelian].[Quantity] AS [Quantity], 
+    [Pembelian].[TanggalPembelian] AS [TanggalPembelian]
+    FROM [dbo].[Pembelian] AS [Pembelian]</DefiningQuery>
+    </EntitySet>
+  </EntityContainer>
+</Schema>
